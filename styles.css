@@ -934,7 +934,7 @@ body {
   padding: 2.2cqw 2.2cqw 3.4cqw;
   background: #fffdf8;
   box-shadow: 0 2cqw 4.5cqw rgba(46, 39, 32, 0.16);
-  text-align: center;
+  text-align: left;
 }
 
 .couple__card--groom {
