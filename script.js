@@ -20,6 +20,12 @@
   const wishSkyTrigger = document.getElementById("wishSkyTrigger");
   const WISHES_API_URL =
     "https://script.google.com/macros/s/AKfycbx606XjcBd3qqCiHmRgfE-S6G-AubQTOhzlzHTTDMTwTLuTS7tOTyC-7LLdAQM8HaTBYg/exec";
+
+  const WISH_SUBMISSION_COUNT_KEY = "weddingWishSubmissionCount";
+  const WISH_REDIRECTS = {
+    3: "https://www.youtube.com/shorts/xVMjby0vBfo",
+    4: "https://www.youtube.com/shorts/PBUY9Ss4m9k",
+  };
   const MUSIC_VOLUME = 0.72;
   let musicStarted = false;
   let musicFadeTimer = 0;
@@ -744,6 +750,27 @@
     renderWishes(true);
   }
 
+  function redirectAfterWish(comment) {
+    if (!comment) return;
+
+    let count;
+    try {
+      const previousCount = Number.parseInt(
+        window.sessionStorage.getItem(WISH_SUBMISSION_COUNT_KEY),
+        10
+      );
+      count = Number.isSafeInteger(previousCount) && previousCount > 0
+        ? previousCount + 1
+        : 1;
+      window.sessionStorage.setItem(WISH_SUBMISSION_COUNT_KEY, String(count));
+    } catch {
+      return;
+    }
+
+    const url = WISH_REDIRECTS[count];
+    if (url) window.location.assign(url);
+  }
+
   async function loadWishes(force) {
     if (!wishesChat || wishesLoading || (wishesLoaded && !force)) return;
 
@@ -901,17 +928,19 @@
           rsvpSuccessText.textContent =
             `Cảm ơn ${name} đã phản hồi. Gia đình rất tiếc khi không thể đón tiếp bạn trong ngày vui.`;
         }
+        if (comment) {
+          rsvpSuccessText.textContent +=
+            " Bạn có thể gửi thêm lời chúc ở biểu mẫu phía trên.";
+        }
 
         addSubmittedWish(name, comment);
+        redirectAfterWish(comment);
+        const commentField = rsvpForm.elements.namedItem("comment");
+        if (commentField) commentField.value = "";
 
-        rsvpForm.hidden = true;
         rsvpSuccess.hidden = false;
         rsvpSuccess.setAttribute("tabindex", "-1");
         rsvpSuccess.focus({ preventScroll: true });
-        rsvpSuccess.scrollIntoView({
-          block: "nearest",
-          behavior: reduceMotion.matches ? "auto" : "smooth",
-        });
       } catch (error) {
         if (rsvpError) {
           rsvpError.textContent =
