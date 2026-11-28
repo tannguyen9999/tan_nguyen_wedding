@@ -11,9 +11,13 @@
   const coverText = document.querySelectorAll(".env-headline, .env-names");
   const namesLine = document.querySelector(".names__line");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const compactScreen = window.matchMedia("(max-width: 699px)");
   const music = document.getElementById("bgMusic");
   const musicToggle = document.getElementById("musicToggle");
   const wishesChat = document.getElementById("wishesChat");
+  const wishSky = document.getElementById("wishSky");
+  const wishSkyBubbles = document.getElementById("wishSkyBubbles");
+  const wishSkyTrigger = document.getElementById("wishSkyTrigger");
   const WISHES_API_URL =
     "https://script.google.com/macros/s/AKfycbx606XjcBd3qqCiHmRgfE-S6G-AubQTOhzlzHTTDMTwTLuTS7tOTyC-7LLdAQM8HaTBYg/exec";
   const MUSIC_VOLUME = 0.72;
@@ -44,14 +48,10 @@
     namesLine.style.setProperty("--fit", "1");
 
     const available = namesLine.clientWidth;
-    const style = getComputedStyle(namesLine);
-    const gap = parseFloat(style.columnGap) || 0;
     const children = Array.from(namesLine.children);
-    const contentWidth =
-      children.reduce(function (sum, child) {
-        return sum + child.getBoundingClientRect().width;
-      }, 0) +
-      gap * Math.max(0, children.length - 1);
+    const contentWidth = children.reduce(function (widest, child) {
+      return Math.max(widest, child.getBoundingClientRect().width);
+    }, 0);
 
     const fit =
       contentWidth > available + 0.5 ? (available / contentWidth) * 0.98 : 1;
@@ -191,7 +191,6 @@
     trigger.setAttribute("aria-expanded", "true");
     trigger.tabIndex = -1;
 
-    window.setTimeout(startReveals, reduceMotion.matches ? 0 : 2400);
     window.setTimeout(finishOpening, reduceMotion.matches ? 180 : 3300);
   }
 
@@ -211,10 +210,106 @@
     startReveals();
     startGallery();
     startParallax();
+    showWishSky();
   }
 
   stage.addEventListener("click", openEnvelope);
   trigger.addEventListener("click", openEnvelope);
+  if (wishSkyTrigger) wishSkyTrigger.addEventListener("click", showWishSky);
+  let wishSkyTimer = 0;
+  let wishSkyActive = false;
+  let wishSkyStarted = false;
+  let wishSkyIndex = 0;
+  let wishSkySequence = 0;
+  let wishSkyRun = 0;
+  let wishSkyWishes = [];
+  const WISH_SKY_INTERVAL = 900;
+  const WISH_SKY_MOBILE_INTERVAL = 3000;
+
+  function showWishSky() {
+    if (!wishSky || !wishSkyBubbles) return;
+
+    window.clearInterval(wishSkyTimer);
+    wishSkyTimer = 0;
+    wishSkyRun += 1;
+    wishSkyActive = true;
+    wishSkyStarted = false;
+    wishSkyWishes = [];
+    wishSkyIndex = 0;
+    wishSkySequence = 0;
+    wishSkyBubbles.replaceChildren();
+    wishSky.hidden = false;
+    syncWishSky();
+  }
+
+  function finishWishSky(runId) {
+    if (!wishSky || runId !== wishSkyRun) return;
+
+    window.clearInterval(wishSkyTimer);
+    wishSkyTimer = 0;
+    wishSkyRun += 1;
+    wishSkyActive = false;
+    wishSkyStarted = false;
+    wishSkyWishes = [];
+    wishSkyIndex = 0;
+    wishSkyBubbles.replaceChildren();
+    wishSky.hidden = true;
+  }
+
+  function createWishSkyBubble(wish, sequence, runId) {
+    const bubble = document.createElement("p");
+    bubble.className = "wish-sky__bubble";
+    bubble.textContent = wish.comment;
+    bubble.setAttribute("aria-hidden", "true");
+    bubble.addEventListener("animationend", function () {
+      bubble.remove();
+      if (runId !== wishSkyRun) return;
+      if (
+        wishSkyIndex >= wishSkyWishes.length &&
+        wishSkyBubbles.childElementCount === 0
+      ) {
+        finishWishSky(runId);
+      }
+    }, { once: true });
+    return bubble;
+  }
+
+  function spawnWishBubble(runId) {
+    if (!wishSkyActive || runId !== wishSkyRun || wishSkyIndex >= wishSkyWishes.length) return;
+
+    wishSkyBubbles.appendChild(
+      createWishSkyBubble(wishSkyWishes[wishSkyIndex], wishSkySequence, runId)
+    );
+    wishSkyIndex += 1;
+    wishSkySequence += 1;
+
+    if (wishSkyIndex >= wishSkyWishes.length) {
+      window.clearInterval(wishSkyTimer);
+      wishSkyTimer = 0;
+    }
+  }
+
+  function syncWishSky() {
+    if (!wishSkyActive || wishSkyStarted || !wishSkyBubbles) return;
+
+    const wishes = getWishes();
+    if (!wishes.length) {
+      if (wishesLoaded || !wishesLoading) finishWishSky(wishSkyRun);
+      return;
+    }
+
+    wishSkyStarted = true;
+    wishSkyWishes = wishes;
+    const runId = wishSkyRun;
+    spawnWishBubble(runId);
+    if (wishSkyIndex < wishSkyWishes.length) {
+      wishSkyTimer = window.setInterval(function () {
+        if (!document.hidden) spawnWishBubble(runId);
+      }, compactScreen.matches ? WISH_SKY_MOBILE_INTERVAL : WISH_SKY_INTERVAL);
+    }
+  }
+
+
 
   /* ---------- Scroll reveal ---------- */
 
@@ -556,6 +651,7 @@
     status.textContent = message;
     wishesChat.appendChild(status);
 
+
     if (allowRetry) {
       const retry = document.createElement("button");
       retry.type = "button";
@@ -617,6 +713,8 @@
       showWishesMessage(
         "Chưa có lời chúc nào. Hãy gửi lời chúc đầu tiên nhé!"
       );
+      syncWishSky();
+
       return;
     }
 
@@ -627,6 +725,7 @@
     });
     wishesChat.appendChild(fragment);
 
+    syncWishSky();
     if (scrollToEnd) {
       window.requestAnimationFrame(function () {
         wishesChat.scrollTop = wishesChat.scrollHeight;
@@ -687,6 +786,7 @@
     } finally {
       window.clearTimeout(timeout);
       wishesLoading = false;
+      syncWishSky();
     }
   }
 

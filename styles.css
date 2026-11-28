@@ -500,22 +500,24 @@ body {
 .save {
   position: relative;
   overflow: hidden;
-  padding: 13cqw 0 4cqw;
+  padding: 14.3cqw 0 28cqw;
   background: #fff;
   text-align: center;
 }
 
 .save__title {
+  position: relative;
+  z-index: 2;
   margin: 0;
   font-size: 9.2cqw;
-  line-height: 1.25;
+  line-height: 1.5;
 }
 
 .save__scene {
   position: relative;
   width: 75.6cqw;
   aspect-ratio: 295 / 322;
-  margin: 8cqw auto 0;
+  margin: 16cqw auto 0;
 }
 
 .save__envelope {
@@ -524,83 +526,119 @@ body {
   z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: fill;
 }
 
 .save__photo {
   position: absolute;
-  z-index: 2;
-  width: 61%;
+  z-index: 3;
+  width: 68.7%;
   margin: 0;
-  padding: 1.2cqw;
-  background: #fffdf8;
-  box-shadow: 0 1.4cqw 3cqw rgba(46, 39, 32, 0.2);
+  border: 2.5cqw solid #fff;
+  background: #fff;
+  box-shadow: 0 0.5cqw 2cqw rgba(0, 0, 0, 0.25);
 }
 
 .save__photo--a {
-  left: 0;
-  top: 0.6%;
-  transform: rotate(-2.4deg);
+  left: -3.5%;
+  top: -3%;
+  transform: rotate(-9deg);
 }
 
 .save__photo--b {
-  left: 37.5%;
-  top: 3%;
-  transform: rotate(2.2deg);
+  left: 33.9%;
+  top: -1.8%;
+  width: 67.4%;
+  transform: rotate(7.75deg);
+  z-index: 4;
 }
 
 .save__photo img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 195 / 239;
   object-fit: cover;
+}
+
+.save__scene .save__pocket {
+  position: absolute;
+  left: -0.15%;
+  top: 42.9%;
+  z-index: 5;
+  width: 101.6%;
+  max-width: none;
+  height: 57.2%;
+  object-fit: fill;
+  pointer-events: none;
 }
 
 .save__seal {
   position: absolute;
-  z-index: 4;
-  left: 40%;
-  top: 58%;
-  width: 19%;
-  transform: rotate(-3deg);
-  filter: drop-shadow(0 0.8cqw 1.2cqw rgba(30, 25, 20, 0.25));
+  left: 40.3%;
+  top: 60.2%;
+  z-index: 8;
+  width: 19.2%;
+  height: auto;
+  filter: drop-shadow(0 0.4cqw 0.8cqw rgba(30, 25, 20, 0.22));
 }
 
 .save__flower {
   position: absolute;
-  z-index: 3;
   pointer-events: none;
 }
 
 .save__flower--left {
-  left: -15%;
-  top: 8%;
-  width: 33%;
-  transform: rotate(-8deg);
+  left: -11.5%;
+  top: 17%;
+  z-index: 2;
+  width: 37.4%;
+  height: 42.7%;
+  object-fit: cover;
+  transform: rotate(-19deg);
 }
 
 .save__flower--right {
-  right: -13%;
-  top: 24%;
-  width: 35%;
-  transform: rotate(7deg);
+  left: 79.2%;
+  top: 14%;
+  z-index: 6;
+  width: 37.1%;
+  height: auto;
 }
 
-.save__flower--wide {
-  left: 2%;
-  top: 57%;
-  width: 72%;
-  opacity: 0.95;
-  transform: rotate(-2deg);
+.save__flower--bottom {
+  left: -10.9%;
+  top: 73.1%;
+  z-index: 7;
+  width: 35.5%;
+  height: 60.2%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.save__petal {
+  position: absolute;
+  left: 68.1%;
+  top: 112%;
+  z-index: 2;
+  width: 16.3%;
+  height: 12.6%;
+  object-fit: cover;
+  pointer-events: none;
 }
 
 .save__date {
-  margin: 9cqw 0 0;
+  position: absolute;
+  right: 1.75%;
+  bottom: 0.8%;
+  z-index: 9;
+  margin: 0;
   font-family: var(--display);
   font-size: 6.6cqw;
-  line-height: 1.4;
-  letter-spacing: 0.02em;
+  line-height: 1.5;
+  letter-spacing: normal;
   color: var(--olive);
+  text-align: right;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .hero-photo img {
@@ -693,10 +731,11 @@ body {
 
 .names__line {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.8cqw;
-  margin: 9cqw -6.5cqw 0;
+  gap: 1.4cqw;
+  margin: 8cqw 0 0;
   font-family: var(--display);
   font-size: calc(11.2cqw * var(--fit, 1));
   font-weight: 400;
@@ -707,8 +746,9 @@ body {
 }
 
 .names__amp {
-  font-size: 0.82em;
-  opacity: 0.9;
+  font-size: 0.55em;
+  line-height: 1;
+  opacity: 0.8;
 }
 
 .event {
@@ -878,10 +918,12 @@ body {
 }
 
 .couple__sprig--right {
-  right: -17%;
-  top: 30%;
-  width: 34%;
-  transform: rotate(8deg);
+  right: 4%;
+  top: 58%;
+  z-index: 2;
+  width: 22%;
+  opacity: 1;
+  transform: none;
 }
 
 .couple__grid {
@@ -910,6 +952,12 @@ body {
 .couple__card--bride {
   margin-top: 14cqw;
   transform: rotate(4.5deg);
+}
+
+.couple__card--bride .couple__role,
+.couple__card--bride .couple__name,
+.couple__card--bride .couple__side {
+  text-align: left;
 }
 
 .couple__photo {
@@ -971,10 +1019,12 @@ body {
 .calendar__flower {
   position: absolute;
   z-index: 2;
-  top: -12cqw;
-  right: -7%;
-  width: 30%;
-  transform: rotate(9deg);
+  top: -15.6cqw;
+  right: 1.9%;
+  width: 28.3%;
+  height: 59.6cqw;
+  object-fit: cover;
+  object-position: top;
   pointer-events: none;
 }
 
@@ -1408,6 +1458,19 @@ body {
   line-height: 1.7;
   color: #6d6a5e;
 }
+.wishes__float-trigger {
+  display: block;
+  margin: -2cqw auto 5cqw;
+  padding: 2.2cqw 5cqw;
+  border: 1px solid var(--olive);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--olive);
+  font-family: var(--serif);
+  font-size: 3cqw;
+  cursor: pointer;
+}
+
 
 .wishes__chat {
   display: flex;
@@ -1540,6 +1603,120 @@ body {
     scale: 1;
   }
 }
+.wish-sky[hidden] {
+  display: none;
+}
+
+.wish-sky {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background: transparent;
+  pointer-events: none;
+}
+
+.wish-sky__bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wish-sky__bubble {
+  position: absolute;
+  right: 8px;
+  bottom: -12%;
+  left: auto;
+  width: max-content;
+  max-width: min(34vw, 150px);
+  margin: 0;
+  padding: clamp(8px, 2.5cqw, 12px) clamp(11px, 3.5cqw, 16px);
+  border: 1px solid rgba(82, 97, 59, 0.14);
+  border-radius: 1.2em 1.2em 1.2em 0.4em;
+  background: rgba(255, 255, 255, 0.74);
+  box-shadow: 0 5px 18px rgba(46, 39, 32, 0.08);
+  color: #3f4535;
+  font-family: var(--serif);
+  font-size: clamp(12px, 3cqw, 15px);
+  line-height: 1.45;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(0.94);
+  animation: wish-sky-float 7.2s ease-in both;
+  will-change: transform, opacity;
+}
+
+@keyframes wish-sky-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.94);
+  }
+  12% {
+    opacity: 0.96;
+    transform: translate3d(var(--drift, 0px), -12cqh, 0) scale(1);
+  }
+  78% {
+    opacity: 0.9;
+    transform: translate3d(var(--drift, 0px), -96cqh, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 0px), -128cqh, 0) scale(0.96);
+  }
+}
+
+@keyframes wish-sky-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  18%,
+  82% {
+    opacity: 0.96;
+  }
+}
+
+@media (min-width: 700px) {
+  .wish-sky__bubble {
+    right: max(8px, calc(50vw - 512px));
+    max-width: min(260px, calc(50vw - 260px));
+  }
+}
+@media (max-width: 699px) {
+  .wish-sky__bubble {
+    right: max(10px, env(safe-area-inset-right, 0px));
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
+    max-width: min(40vw, 150px);
+    padding: 6px 9px;
+    font-size: clamp(10px, 2.7vw, 11px);
+    line-height: 1.35;
+    animation-name: wish-sky-corner;
+    animation-duration: 2.8s;
+  }
+}
+
+@keyframes wish-sky-corner {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.98);
+  }
+  15%,
+  80% {
+    opacity: 0.96;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -5px, 0) scale(0.98);
+  }
+}
+
+
+
 
 .gift {
   padding: 8cqw 4cqw 14cqw;
@@ -1844,7 +2021,6 @@ body {
 
 .anim-ready .save__title { --d: 0.05s; }
 .anim-ready .save__scene { --d: 0.12s; }
-.anim-ready .save__date { --d: 0.55s; }
 .anim-ready .intro > .eyebrow { --d: 0.02s; }
 .anim-ready .intro > .guest { --d: 0.1s; }
 .anim-ready .intro__line { --d: 0.2s; }
@@ -1965,9 +2141,11 @@ body {
 
 /* ---------- Accessibility ---------- */
 
+
 .env-cta:focus-visible,
 .map-btn:focus-visible,
-.rsvp__submit:focus-visible {
+.rsvp__submit:focus-visible,
+.wishes__float-trigger:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
@@ -2017,6 +2195,10 @@ body {
   .wish {
     animation: none;
   }
+  .wish-sky__bubble {
+    animation-name: wish-sky-fade;
+    animation-duration: 3.6s;
+  }
 
   .music-toggle {
     animation: none;
@@ -2024,5 +2206,10 @@ body {
 
   .music-toggle.is-playing img {
     animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 699px) {
+  .wish-sky__bubble {
+    animation-duration: 2.8s;
   }
 }
